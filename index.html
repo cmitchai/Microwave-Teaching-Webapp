@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Microwave teaching lab</title>
-<meta name="claude:search" content="An interactive microwave engineering teaching app with three tools: a Smith chart for impedance matching with single-stub and L-network solutions, an animated transmission line showing incident, reflected and standing waves, an RF amplifier design tool with stability circles and transducer gain from S-parameters, an amplifier design tab using constant gain circles (unilateral GS and GL, operating power gain and available power gain circles), a stabilization tab that checks K, delta and mu with stability circles and adds series or shunt resistors at the input or output to make a potentially unstable transistor unconditionally stable, including a mu-versus-frequency check from a Touchstone file, and a link budget tab with a signal-level waterfall, dish antenna gain and pattern, cascaded noise temperature and G/T, satellite slant range, and Fresnel zone clearance. Students click the Smith chart or type values and every result updates live, in Thai and English. Cobalt and white engineering-datasheet look.">
+<meta name="claude:search" content="An interactive microwave engineering teaching app with twelve tabs: a Smith chart for impedance matching with single-stub and L-network solutions, an animated transmission line showing incident, reflected and standing waves, an RF amplifier design tool with stability circles and transducer gain from S-parameters, an amplifier design tab using constant gain circles (unilateral GS and GL, operating power gain and available power gain circles), a stabilization tab that checks K, delta and mu with stability circles and adds series or shunt resistors at the input or output to make a potentially unstable transistor unconditionally stable, including a mu-versus-frequency check from a Touchstone file, a power divider and coupler tab that designs microstrip Wilkinson dividers, branch-line and rat-race couplers with a scaled layout and S-parameters, a bandpass filter tab that synthesizes Chebyshev parallel-coupled-line microstrip filters and quasi-elliptic (elliptic-type) filters with cross-coupled open-loop resonators, showing the coupling matrix, transmission zeros, coupling coefficients, external Q and microstrip dimensions, a low-noise amplifier (LNA) tab with noise and gain circles, a noise-gain trade-off curve and matching networks, a power amplifier tab with class A, AB, B and C load lines, load-pull contours, output matching, a power sweep with P1dB and PAE, and Doherty back-off efficiency, a microstrip patch antenna tab for linear and circular polarization (truncated corners, nearly square, or dual feed with a hybrid) showing a scaled layout, S11, axial ratio, radiation pattern and gain, a phased-array tab that builds a planar array from that patch with beam steering, grating lobes, side-lobe tapers, phase-shifter bits and EIRP, and a link budget tab with a signal-level waterfall, dish antenna gain and pattern, cascaded noise temperature and G/T, satellite slant range, and Fresnel zone clearance. Students click the Smith chart or type values and every result updates live, in Thai and English. Cobalt and white engineering-datasheet look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
@@ -42,10 +42,16 @@ nav a[aria-current=page] span{color:var(--mut)}
   <nav>
    <a href="#waves" id="n-waves">1 · คลื่นในสายส่ง<span>Week 2 · Transmission line waves</span></a>
    <a href="#smith" id="n-smith">2 · สมิธชาร์ตและการแมตช์<span>Week 2 · Smith chart &amp; matching</span></a>
-   <a href="#amp" id="n-amp">3 · เสถียรภาพและวงจรขยาย<span>Week 4–6 · S-parameters, stability &amp; amplifier</span></a>
-   <a href="#stab" id="n-stab">4 · ทำให้เสถียร<span>Week 6 · Stabilization</span></a>
-   <a href="#gain" id="n-gain">5 · วงกลมอัตราขยายคงที่<span>Week 6–7 · Gain circle design</span></a>
-   <a href="#link" id="n-link">6 · งบประมาณลิงก์<span>Week 9–12 · Link budget</span></a>
+   <a href="#coup" id="n-coup">3 · วงจรแบ่งกำลังและคัปเปลอร์<span>Week 5 · Divider &amp; coupler design</span></a>
+   <a href="#filt" id="n-filt">4 · ตัวกรองแถบผ่าน<span>Week 5 · Coupled-line bandpass filter</span></a>
+   <a href="#amp" id="n-amp">5 · เสถียรภาพและวงจรขยาย<span>Week 4–6 · S-parameters, stability &amp; amplifier</span></a>
+   <a href="#stab" id="n-stab">6 · ทำให้เสถียร<span>Week 6 · Stabilization</span></a>
+   <a href="#gain" id="n-gain">7 · วงกลมอัตราขยายคงที่<span>Week 6–7 · Gain circle design</span></a>
+   <a href="#lna" id="n-lna">8 · ออกแบบ LNA<span>Week 7 · Low-noise amplifier design</span></a>
+   <a href="#pa" id="n-pa">9 · วงจรขยายกำลัง<span>Week 7 · Power amplifier design</span></a>
+   <a href="#patch" id="n-patch">10 · สายอากาศแพตช์<span>Week 9–10 · Patch antenna, linear &amp; CP</span></a>
+   <a href="#array" id="n-array">11 · สายอากาศเฟสอาร์เรย์<span>Extra topic · Phased array of patches</span></a>
+   <a href="#link" id="n-link">12 · งบประมาณลิงก์<span>Week 9–12 · Link budget</span></a>
   </nav>
  </div>
 </header>
@@ -371,6 +377,77 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
 </div></section>
 
 <style>
+.bpt{width:100%;display:block;height:clamp(250px,32vw,340px)}
+.bp21{fill:none;stroke:var(--cob);stroke-width:2.6}.bp11{fill:none;stroke:var(--red);stroke-width:1.8;opacity:.85}.bpch{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:6 5;opacity:.7}
+.bppb{fill:color-mix(in srgb,var(--cob) 8%,transparent)}.bptz{stroke:var(--ok);stroke-width:1.4;stroke-dasharray:3 3}
+.bplg{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-size:13px;color:var(--mut);margin:4px 0 0}.bplg i{display:inline-block;width:22px;height:0;border-top:2.6px solid var(--cob);vertical-align:middle;margin-right:6px}
+.bplg i.r{border-top:1.8px solid var(--red)}.bplg i.k{border-top:1.5px dashed var(--ink)}.bplg i.g{border-top:1.4px dashed var(--ok)}
+.bptb{overflow-x:auto;margin:0 0 18px;border:2px solid var(--line);border-radius:12px}
+.bptb table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.bptb th,.bptb td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.bptb th{background:var(--pale);font-weight:600;color:var(--mut)}.bptb th:first-child,.bptb td:first-child{text-align:left}
+.bptb td.x{color:var(--red);font-weight:600}.bptb td.z{color:var(--line)}
+.bplay{width:100%;display:block}.bpres{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}.bpcl{stroke:var(--cob);stroke-width:2}.bpcx{stroke:var(--red);stroke-width:2.2;stroke-dasharray:6 4}
+.bpk{font:600 12px Inter,system-ui,sans-serif;fill:var(--cob);paint-order:stroke;stroke:var(--bg);stroke-width:4px}.bpk.x{fill:var(--red)}
+.bpcu{fill:var(--cob);opacity:.85}
+</style>
+<section id="filt" class="band" hidden><div class="wrap tool">
+ <div>
+  <h3 style="font-size:19px;margin:0 0 4px">ผลตอบสนองความถี่ <small>Frequency response</small></h3>
+  <svg class="bpt" id="bpP" role="img" aria-label="Filter S21 and S11 in dB against frequency, compared with a Chebyshev filter of the same order"></svg>
+  <div class="bplg" id="bpleg"></div>
+  <h3 style="font-size:19px;margin:22px 0 4px" id="bplh"></h3>
+  <svg class="bplay" id="bpL" role="img" aria-label="Filter layout sketch"></svg>
+  <p class="hint" id="bplhint"></p>
+  <h3 style="font-size:19px;margin:22px 0 8px" id="bpdh"></h3>
+  <div class="bptb" id="bpD"></div>
+  <h3 style="font-size:19px;margin:6px 0 8px">เมทริกซ์คัปปลิง <small>Normalized coupling matrix M (N+2)</small></h3>
+  <div class="bptb" id="bpM"></div>
+ </div>
+ <div>
+  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">ตัวกรองแถบผ่านไมโครสตริป <small>Coupled-resonator bandpass filter</small></h2>
+  <div class="row seg" id="bptype">
+   <button class="btn" data-m="el">อิลลิปติกแบบกึ่ง<span>Quasi-elliptic · cross-coupled open-loop</span></button>
+   <button class="btn" data-m="ch">เชบีเชฟ<span>Chebyshev · parallel-coupled lines</span></button>
+  </div>
+  <fieldset>
+   <label>อันดับ N <small>Order</small><select id="bpN"></select></label>
+   <label>Return loss (dB)<input id="bprl" type="number" step="any" min="5" max="40" inputmode="decimal"></label>
+   <label id="bpnpl">ศูนย์การส่งผ่าน <small>TZ pairs</small><select id="bpnp"><option value="1">1 คู่ · 1 pair</option><option value="2">2 คู่ · 2 pairs</option></select></label>
+  </fieldset>
+  <div id="bpz1"><label for="bpw1">ตำแหน่งศูนย์ Ω<sub>z1</sub> <small>Normalized TZ frequency</small></label><div class="sl"><input id="bpw1" type="range" min="1.05" max="4" step="0.01"><output id="obpw1"></output></div></div>
+  <div id="bpz2"><label for="bpw2">ตำแหน่งศูนย์ Ω<sub>z2</sub> <small>Second TZ pair</small></label><div class="sl"><input id="bpw2" type="range" min="1.05" max="5" step="0.01"><output id="obpw2"></output></div></div>
+  <fieldset>
+   <label>ความถี่กลาง f<sub>0</sub> (GHz)<input id="bpf0" type="number" step="any" min="0.05" inputmode="decimal"></label>
+   <label>แบนด์วิดท์ FBW (%)<input id="bpbw" type="number" step="any" min="0.5" max="40" inputmode="decimal"></label>
+   <label>Z<sub>0</sub> (Ω)<input id="bpz0" type="number" step="any" min="10" inputmode="decimal"></label>
+  </fieldset>
+  <fieldset>
+   <legend>แผ่นวงจร <small>Substrate</small></legend>
+   <label>ε<sub>r</sub><input id="bper" type="number" step="any" min="1" inputmode="decimal"></label>
+   <label>h (mm)<input id="bph" type="number" step="any" min="0.05" inputmode="decimal"></label>
+   <label id="bpzrl">Z<sub>r</sub> เรโซเนเตอร์ (Ω)<input id="bpzr" type="number" step="any" min="20" max="130" inputmode="decimal"></label>
+  </fieldset>
+  <p class="note">ค่าเริ่มต้น: FR-4, 2.4 GHz, FBW 5% · default FR-4 at 2.4 GHz</p>
+  <div class="verdict" id="bpvd"></div>
+  <div class="read" id="bpr1"></div>
+  <div class="concept" data-c="el">
+   <h3>แนวคิด <small>Concept</small></h3>
+   <p>ตัวกรองแบบเส้นคู่ขนานปกติ (parallel-coupled) มีเส้นทางสัญญาณเดียวจากพอร์ต 1 ไปพอร์ต 2 จึงให้ได้แค่ผลตอบสนองแบบ all-pole (Butterworth/Chebyshev) ไม่มีศูนย์การส่งผ่านที่ความถี่จำกัด ผลตอบสนองแบบอิลลิปติกต้องมีศูนย์ที่ความถี่จริง ซึ่งเกิดจากสัญญาณสองเส้นทางที่มาหักล้างกัน จึงต้องเพิ่ม<b>คัปปลิงไขว้ (cross coupling)</b> ระหว่างเรโซเนเตอร์ที่ไม่ติดกัน <span class="en">A classic parallel-coupled filter has one signal path, so it can only make an all-pole response. Finite transmission zeros need two paths that cancel, which is what a cross coupling between non-adjacent resonators gives. With one cross coupling per quadruplet you get a pair of zeros at ±Ω<sub>z</sub>: a quasi-elliptic (generalized Chebyshev) response, the practical microstrip form of an elliptic filter.</span></p>
+   <p class="f">|S<sub>21</sub>(Ω)|² = 1 / (1 + ε²C<sub>N</sub>²(Ω)), &nbsp;C<sub>N</sub>(Ω) = cosh[Σ<sub>k</sub> cosh⁻¹((Ω − 1/Ω<sub>k</sub>)/(1 − Ω/Ω<sub>k</sub>))]</p>
+   <p class="f">Ω = (1/FBW)(f/f<sub>0</sub> − f<sub>0</sub>/f), &nbsp;k<sub>ij</sub> = FBW·M<sub>ij</sub>, &nbsp;Q<sub>e</sub> = 1/(FBW·M<sub>S1</sub>²)</p>
+   <p>ขั้นตอน: สร้างพหุนาม F, P, E ด้วยวิธีเวียนเกิดของ Cameron → หาเมทริกซ์ transversal → หมุนเมทริกซ์ (similarity rotation) จนได้รูปแบบพับ (folded) ที่มีคัปปลิงไขว้ตรงกลางควอดรูเพล็ต คัปปลิงไขว้ต้องมี<b>เครื่องหมายตรงข้าม</b>กับคัปปลิงหลัก ในเรโซเนเตอร์ open-loop ทำได้โดยหันด้านปลายเปิดเข้าหากัน (คัปปลิงไฟฟ้า) ขณะที่คู่อื่นหันด้านตรงข้ามช่องว่าง (คัปปลิงแม่เหล็ก/ผสม) <span class="en">Steps: Cameron's recursion gives F, P and E; the transversal matrix is rotated into the folded form. The cross coupling must have the opposite sign to the main-line couplings. With open-loop resonators that means electric coupling (open ends facing) for the cross coupling and magnetic or mixed coupling for the others. Gaps come from EM simulation: k = (f<sub>2</sub>² − f<sub>1</sub>²)/(f<sub>2</sub>² + f<sub>1</sub>²) from the two split resonant peaks.</span></p>
+  </div>
+  <div class="concept" data-c="ch">
+   <h3>แนวคิด <small>Concept</small></h3>
+   <p class="f">J<sub>1</sub>Z<sub>0</sub> = √(πΔ/2)·M<sub>S1</sub>, &nbsp;J<sub>i,i+1</sub>Z<sub>0</sub> = (πΔ/2)·M<sub>i,i+1</sub>, &nbsp;J<sub>N+1</sub>Z<sub>0</sub> = √(πΔ/2)·M<sub>NL</sub></p>
+   <p class="f">Z<sub>0e</sub> = Z<sub>0</sub>[1 + JZ<sub>0</sub> + (JZ<sub>0</sub>)²], &nbsp;Z<sub>0o</sub> = Z<sub>0</sub>[1 − JZ<sub>0</sub> + (JZ<sub>0</sub>)²], &nbsp;ℓ = λ<sub>g</sub>/4</p>
+   <p>ตัวกรองเส้นคู่ขนาน N+1 ช่วง แต่ละช่วงยาว λ<sub>g</sub>/4 (M<sub>S1</sub> = 1/√(g<sub>0</sub>g<sub>1</sub>), M<sub>i,i+1</sub> = 1/√(g<sub>i</sub>g<sub>i+1</sub>)) ขนาด W, S หาจากสูตรสังเคราะห์ของ Akhtarzad จึงควรปรับละเอียดด้วยการจำลอง EM ตัวกรองแบบนี้<b>ไม่มีศูนย์การส่งผ่าน</b> ความชันขอบแถบขึ้นกับ N เท่านั้น ลองเปรียบเทียบกับแบบอิลลิปติกที่ N เดียวกัน <span class="en">Pozar's parallel-coupled-line design with N + 1 quarter-wave sections. Widths and gaps come from the Akhtarzad synthesis, a first cut to refine in EM. No transmission zeros here: only a higher N makes the skirt steeper. Switch to quasi-elliptic at the same N to compare.</span></p>
+  </div>
+ </div>
+</div></section>
+
+<style>
 .seg .btn[aria-pressed=true]{background:var(--cob);color:#fff}
 .seg .btn{display:flex;flex-direction:column;line-height:1.2;text-align:left}
 .seg .btn span{font-size:13px;font-weight:400;opacity:.8}
@@ -397,6 +474,19 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
 .los{stroke:var(--red);stroke-width:2.4}
 .cur{fill:none;stroke:var(--cob);stroke-width:2.4}
 </style>
+<!-- Divider and coupler tab: content, styles and code are in coup.js -->
+<section id="coup" class="band" hidden></section>
+<!-- LNA design tab: content, styles and code are in lna.js -->
+<section id="lna" hidden></section>
+<!-- Power amplifier tab: content, styles and code are in pa.js -->
+<section id="pa" class="band" hidden></section>
+
+<!-- Patch antenna tab: content, styles and code are in patch.js -->
+<section id="patch" class="band" hidden></section>
+
+<!-- Phased-array tab: content, styles and code are in array.js -->
+<section id="array" class="band" hidden></section>
+
 <section id="link" class="band" hidden><div class="wrap">
  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:12px">งบประมาณลิงก์ <small>Link budget</small></h2>
  <div class="row seg" id="lsub">
@@ -569,6 +659,11 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
  </div>
 </div></section>
 
+<script src="coup.js"></script>
+<script src="patch.js"></script>
+<script src="array.js"></script>
+<script src="lna.js"></script>
+<script src="pa.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1255,12 +1350,226 @@ function useF7(i){const r=FILE7[i];A7.s=r.S.map(z=>[ab(z),ang(z)*R2D]);A7.f=r.f/
 $('tfsel').addEventListener('change',e=>useF7(+e.target.value));
 set7();
 
+/* ---------- Tab: coupled-resonator bandpass filter (Chebyshev / quasi-elliptic) ---------- */
+const uiFilt=(()=>{
+// ---- generalized Chebyshev synthesis (lowpass prototype) ----
+const cA=(a,b)=>[a[0]+b[0],a[1]+b[1]],cS=(a,b)=>[a[0]-b[0],a[1]-b[1]],
+cM=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cD=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},
+cAb=a=>Math.hypot(a[0],a[1]),cSq=a=>{const r=cAb(a),x=Math.sqrt((r+a[0])/2),y=Math.sqrt(Math.max(0,(r-a[0])/2));return[x,a[1]<0?-y:y]};
+const pA=(a,b)=>{const r=[];for(let i=0;i<Math.max(a.length,b.length);i++)r.push(cA(a[i]||[0,0],b[i]||[0,0]));return r},
+pM=(a,b)=>{const r=Array.from({length:a.length+b.length-1},()=>[0,0]);a.forEach((x,i)=>b.forEach((y,j)=>{r[i+j]=cA(r[i+j],cM(x,y))}));return r},
+pSc=(a,k)=>a.map(x=>cM(x,k)),pEv=(a,z)=>{let r=[0,0];for(let i=a.length-1;i>=0;i--)r=cA(cM(r,z),a[i]);return r},
+pDer=a=>a.slice(1).map((x,i)=>[x[0]*(i+1),x[1]*(i+1)]),
+pTrim=a=>{a=a.slice();while(a.length>1&&cAb(a[a.length-1])<1e-13*Math.max(...a.map(cAb)))a.pop();return a};
+function roots(p){p=pTrim(p);const n=p.length-1;if(n<1)return[];const lc=p[n],q=p.map(x=>cD(x,lc));
+ let z=Array.from({length:n},(_,k)=>{const a=0.4+TAU*k/n;return[0.9*Math.cos(a),0.9*Math.sin(a)]});
+ for(let it=0;it<500;it++){let mx=0;for(let i=0;i<n;i++){let d=[1,0];for(let j=0;j<n;j++)if(j!==i)d=cM(d,cS(z[i],z[j]));const dz=cD(pEv(q,z[i]),d);z[i]=cS(z[i],dz);mx=Math.max(mx,cAb(dz))}if(mx<1e-14)break}
+ const dq=pDer(q);return z.map(r=>{for(let k=0;k<4;k++){const d=pEv(dq,r);if(cAb(d)>0)r=cS(r,cD(pEv(q,r),d))}return r})}
+const fromRoots=rs=>rs.reduce((p,r)=>pM(p,[[-r[0],-r[1]],[1,0]]),[[1,0]]);
+// wz: finite normalized TZ frequencies (real); the rest at infinity
+function synth(N,RL,wz){
+ const W=wz.concat(Array(N-wz.length).fill(Infinity));
+ let U=[[1,0]],v=[[0,0]];const w2m1=[[-1,0],[0,0],[1,0]];
+ for(const w of W){const iw=isFinite(w)?1/w:0,a=Math.sqrt(1-iw*iw),f=[[-iw,0],[1,0]];
+  const U2=pA(pM(f,U),pSc(pM(w2m1,v),[a,0])),v2=pA(pM(f,v),pSc(U,[a,0]));U=U2;v=v2}
+ U=pTrim(U);const F=pSc(U,cD([1,0],U[U.length-1]));
+ const P=fromRoots(wz.map(w=>[w,0]));
+ const eps=cAb(cD(pEv(P,[1,0]),pEv(F,[1,0])))/Math.sqrt(Math.pow(10,RL/10)-1);
+ // w = -j s: coefficient of s^k times (-j)^k
+ const toS=p=>p.map((c,k)=>{let m=[1,0];for(let i=0;i<k;i++)m=cM(m,[0,-1]);return cM(c,m)});
+ const Fs=toS(F);let Ps=toS(P);const Pn=pSc(P,[0,-1/eps]);
+ // E: roots of F - jP/eps in w, mapped to s = jw and reflected into the LHP
+ const er=roots(pA(F,Pn)).map(w=>{let s=[-w[1],w[0]];if(s[0]>0)s=[-s[0],s[1]];return s});
+ const Es=fromRoots(er);
+ const Fm=pSc(Fs,cD([1,0],Fs[Fs.length-1]));
+ Ps=pSc(Ps,cD([1,0],Ps[Ps.length-1]));if((N-wz.length)%2===0)Ps=pSc(Ps,[0,1]);
+ return{F:Fm,P:Ps,E:Es,eps,Fw:F,Pw:P}
+}
+// residues of y21, y22 -> transversal matrix
+function transversal(N,F,P,E,eps){
+ const m1=[],n1=[];for(let k=0;k<=N;k++){const s=cA(E[k]||[0,0],F[k]||[0,0]);
+  if(k%2===0){m1.push([s[0],0]);n1.push([0,s[1]])}else{m1.push([0,s[1]]);n1.push([s[0],0])}}
+ let num22,den,odd=N%2===1;if(odd){num22=m1;den=n1}else{num22=n1;den=m1}
+ den=pTrim(den);const lc=den[den.length-1];den=pSc(den,cD([1,0],lc));num22=pSc(num22,cD([1,0],lc));
+ const P1=pSc(P,cD([1,0],[eps*lc[0],eps*lc[1]]));
+ const poles=roots(den),dd=pDer(den);
+ const lam=[],r22=[],r21=[];
+ poles.forEach(p=>{const d=pEv(dd,p);lam.push(p[1]);r22.push(cD(pEv(num22,p),d));r21.push(cD(pEv(P1,p),d))});
+ return{lam,r22,r21}
+}
+// response of an (N+2) coupling matrix: A = M + wW - jR, S11 = 1 + 2j[A^-1]00, S21 = -2j[A^-1]L0
+function respM(M,w){
+ const n=M.length;const A=[];for(let i=0;i<n;i++){A.push([]);for(let j=0;j<n;j++){let re=M[i][j],im=0;
+  if(i===j){if(i===0||i===n-1)im=-1;else re+=w}A[i].push([re,im])}}
+ const b=Array.from({length:n},(_,i)=>[i===0?1:0,0]);
+ for(let c=0;c<n;c++){let pv=c;for(let r=c+1;r<n;r++)if(cAb(A[r][c])>cAb(A[pv][c]))pv=r;[A[c],A[pv]]=[A[pv],A[c]];[b[c],b[pv]]=[b[pv],b[c]];
+  for(let r=c+1;r<n;r++){const f=cD(A[r][c],A[c][c]);for(let k=c;k<n;k++)A[r][k]=cS(A[r][k],cM(f,A[c][k]));b[r]=cS(b[r],cM(f,b[c]))}}
+ const x=Array(n);for(let r=n-1;r>=0;r--){let s=b[r];for(let k=r+1;k<n;k++)s=cS(s,cM(A[r][k],x[k]));x[r]=cD(s,A[r][r])}
+ return[cA([1,0],cM([0,2],x[0])),cM([0,-2],x[n-1])]
+}
+function rot(M,i,j,th){const n=M.length,c=Math.cos(th),s=Math.sin(th);
+ for(let k=0;k<n;k++){const a=M[i][k],b=M[j][k];M[i][k]=c*a-s*b;M[j][k]=s*a+c*b}
+ for(let k=0;k<n;k++){const a=M[k][i],b=M[k][j];M[k][i]=c*a-s*b;M[k][j]=s*a+c*b}}
+// similarity rotations: transversal -> folded form
+function fold(M){const n=M.length,L=n-1;
+ for(let t=0;t<Math.floor(n/2)-1;t++){
+  for(let c=L-1-t;c>=t+2;c--){if(Math.abs(M[t][c])<1e-15)continue;rot(M,c-1,c,Math.atan2(-M[t][c],M[t][c-1]))}
+  const cc=L-t;for(let r=t+2;r<=cc-2;r++){if(Math.abs(M[r][cc])<1e-15)continue;rot(M,r,r+1,Math.atan2(M[r][cc],M[r+1][cc]))}
+ }return M}
+function coupling(N,RL,wz){
+ const S=synth(N,RL,wz),T=transversal(N,S.F,S.P,S.E,S.eps);
+ const n=N+2,M=Array.from({length:n},()=>Array(n).fill(0));
+ T.lam.forEach((l,k)=>{const g=cSq(T.r22[k]);let r21=T.r21[k];
+  const ms=g[0],ml=cD(r21,g);M[0][k+1]=M[k+1][0]=ms;M[k+1][n-1]=M[n-1][k+1]=ml[0]+ (Math.abs(ml[1])>Math.abs(ml[0])?ml[1]:0);M[k+1][k+1]=-l});
+ return{M,S,T}
+}
+/* normalize signs so main-line couplings are positive */
+function signs(M){const n=M.length;for(let i=0;i<n-1;i++)if(M[i][i+1]<0)for(let k=0;k<n;k++){M[i+1][k]=-M[i+1][k];M[k][i+1]=-M[k][i+1]}
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(Math.abs(M[i][j])<1e-9)M[i][j]=0;return M}
+const memo={};
+function design(N,RL,wz){const key=N+'|'+RL+'|'+wz.join(',');if(memo[key])return memo[key];
+ const c=coupling(N,RL,wz);fold(c.M);signs(c.M);const o={M:c.M,eps:c.S.eps,F:c.S.Fw,P:c.S.Pw};
+ const ks=Object.keys(memo);if(ks.length>40)delete memo[ks[0]];return memo[key]=o}
+/* microstrip: Hammerstad synthesis W/h, effective permittivity */
+function wh(Z,er){const A=Z/60*Math.sqrt((er+1)/2)+(er-1)/(er+1)*(0.23+0.11/er),B=377*Math.PI/(2*Z*Math.sqrt(er));
+ const w=8*Math.exp(A)/(Math.exp(2*A)-2);return w<2?w:2/Math.PI*(B-1-Math.log(2*B-1)+(er-1)/(2*er)*(Math.log(B-1)+0.39-0.61/er))}
+const eeff=(u,er)=>(er+1)/2+(er-1)/2/Math.sqrt(1+12/u);
+/* Akhtarzad coupled-microstrip synthesis: returns {u:W/h, s:S/h} */
+function cpl(Ze,Zo,er){const de=wh(Ze/2,er),dO=wh(Zo/2,er),ce=Math.cosh(Math.PI*de/2),co=Math.cosh(Math.PI*dO/2);
+ const s=2/Math.PI*Math.acosh((ce+co-2)/(co-ce)),u=1/Math.PI*Math.acosh(((ce-1)+(ce+1)*Math.cosh(Math.PI*s/2))/2)-s/2;return{u,s}}
+const A9=load('mw9',{type:'el',N:4,rl:20,np:1,w1:1.8,w2:2.6,f0:2.4,bw:5,z0:50,er:4.4,h:1.6,zr:50});
+const ZS=()=>A9.type==='el'?(A9.np===2&&A9.N>=6?[-A9.w1,A9.w1,-A9.w2,A9.w2]:[-A9.w1,A9.w1]):[];
+const fOf=W=>{const a=A9.bw/100*W/2;return A9.f0*(a+Math.sqrt(a*a+1))};
+const Om=f=>(f/A9.f0-A9.f0/f)/(A9.bw/100);
+const s21=(D,W)=>{const r=respM(D.M,W);return[20*Math.log10(Math.max(cAb(r[1]),1e-7)),20*Math.log10(Math.max(cAb(r[0]),1e-7))]};
+function set9(){
+ for(const b of $('bptype').children)b.setAttribute('aria-pressed',b.dataset.m===A9.type);
+ const ok=A9.type==='el'?[4,6,8]:[3,4,5,6,7,8];if(!ok.includes(A9.N))A9.N=ok.find(x=>x>=A9.N)||ok[ok.length-1];
+ $('bpN').innerHTML=ok.map(x=>`<option${x===A9.N?' selected':''}>${x}</option>`).join('');
+ $('bprl').value=A9.rl;$('bpnp').value=A9.np;$('bpw1').value=A9.w1;$('bpw2').value=A9.w2;
+ for(const k of ['f0','bw','z0','er','h','zr'])$('bp'+k).value=A9[k];
+}
+function plot(D,Dc){
+ const svg=$('bpP'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const zs=ZS().filter(z=>z>0),span=Math.max(3,...zs.map(z=>z*1.5));
+ const fa=fOf(-span),fb=fOf(span),x0=46,x1=W-12,y0=24,y1=H-30,yl=-80;
+ const X=f=>x0+(f-fa)/(fb-fa)*(x1-x0),Y=v=>y0+Math.min(-Math.max(v,yl),-yl)/-yl*(y1-y0);
+ let s=`<rect class="bppb" x="${X(fOf(-1))}" y="${y0}" width="${X(fOf(1))-X(fOf(-1))}" height="${y1-y0}"/>`;
+ for(let v=0;v>=yl;v-=20)s+=`<line class="ax" x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}"/><text class="lb" x="${x0-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ s+=`<text class="lb" x="${x0-6}" y="${y0-12}" text-anchor="end">dB</text>`;
+ const nt=W<480?3:5;for(let i=0;i<=nt;i++){const f=fa+(fb-fa)*i/nt;s+=`<text class="lb" x="${X(f)}" y="${H-10}" text-anchor="${i===0?'start':i===nt?'end':'middle'}">${n(f,f<10?3:2)}${i===nt?' GHz':''}</text>`}
+ for(const z of ZS()){const x=X(fOf(z));s+=`<line class="bptz" x1="${x}" y1="${y0}" x2="${x}" y2="${y1}"/>`}
+ const K=Math.max(200,Math.round(x1-x0)),a=[],b=[],c=[];
+ for(let i=0;i<=K;i++){const f=fa+(fb-fa)*i/K,w=Om(f),r=s21(D,w),xs=X(f).toFixed(1);a.push(xs+' '+Y(r[0]).toFixed(1));b.push(xs+' '+Y(r[1]).toFixed(1));if(Dc)c.push(xs+' '+Y(s21(Dc,w)[0]).toFixed(1))}
+ if(Dc)s+=`<path class="bpch" d="M${c.join('L')}"/>`;
+ s+=`<path class="bp11" d="M${b.join('L')}"/><path class="bp21" d="M${a.join('L')}"/>`;
+ svg.innerHTML=s;
+ $('bpleg').innerHTML=`<span><i></i>|S<sub>21</sub>|</span><span><i class="r"></i>|S<sub>11</sub>|</span>`+(Dc?`<span><i class="k"></i>เชบีเชฟ N = ${A9.N} · Chebyshev, same N</span>`:'')+(ZS().length?`<span><i class="g"></i>ศูนย์การส่งผ่าน · TZ</span>`:'');
+}
+const mm=x=>x<10?n(x,2):n(x,1);
+function layCh(J){
+ const N=A9.N,ns=N+1,svg=$('bpL');svg.style.maxWidth='600px';const VW=520,sw=(VW-60)/ns,H=60+ns*14+40;svg.setAttribute('viewBox',`0 0 ${VW} ${H}`);
+ const t=7;let s='',lab='';const yb=H-40;
+ const yOf=i=>yb-i*14;
+ for(let i=0;i<=N+1;i++){
+  const xa=i===0?10:30+(i-1)*sw,xb=i===N+1?VW-10:30+(i+1)*sw;
+  s+=`<rect x="${xa}" y="${yOf(i)-t/2}" width="${xb-xa}" height="${t}" rx="1.5" fill="var(--ink)"/>`;
+ }
+ J.forEach((j,k)=>{lab+=`<text class="bpk" x="${30+k*sw+sw}" y="${yOf(k)+20}" text-anchor="middle">${k+1}</text>`});
+ s+=`<text class="elb" x="10" y="${yOf(0)+24}">พอร์ต 1</text><text class="elb" x="${VW-10}" y="${yOf(N+1)-12}" text-anchor="end">พอร์ต 2</text>`;
+ svg.innerHTML=s+lab;
+ $('bplhint').innerHTML='แต่ละช่วงคือเส้นคู่ขนานยาว λ<sub>g</sub>/4 (เลขกำกับ = ช่วงที่ j) · Each overlap is one λ<sub>g</sub>/4 coupled section j; the sketch is not to scale.';
+}
+function layEl(D){
+ const N=A9.N,h=N/2,M=D.M,svg=$('bpL');svg.style.maxWidth=(N/2*150+120)+'px';const cw=Math.min(130,440/h),VW=Math.max(360,60+h*cw+40),sz=Math.min(64,cw*0.55),y1=50,y2=y1+sz+60,H=y2+sz+44;
+ svg.setAttribute('viewBox',`0 0 ${VW} ${H}`);
+ const pos=i=>i<=h?[60+(i-1)*cw,y1]:[60+(N-i)*cw,y2];
+ const ctr=i=>{const[x,y]=pos(i);return[x+sz/2,y+sz/2]};
+ let s='',ln='',lb='';
+ for(let i=1;i<=N;i++){const[x,y]=pos(i),g=sz*0.18,top=i<=h;
+  const d=top?`M${x+sz/2-g/2} ${y}H${x}V${y+sz}H${x+sz}V${y}H${x+sz/2+g/2}`:`M${x+sz/2-g/2} ${y+sz}H${x}V${y}H${x+sz}V${y+sz}H${x+sz/2+g/2}`;
+  s+=`<path class="bpres" d="${d}"/><text class="elb" x="${x+sz/2}" y="${y+sz/2+5}" text-anchor="middle">${i}</text>`}
+ for(let i=1;i<=N;i++)for(let j=i+1;j<=N;j++){const m=M[i][j];if(!m)continue;const[ax,ay]=ctr(i),[bx,by]=ctr(j),x=j!==i+1;
+  const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy),e=sz/2+4,p=[ax+dx/L*e,ay+dy/L*e,bx-dx/L*e,by-dy/L*e];
+  ln+=`<line class="${x?'bpcx':'bpcl'}" x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}"/>`;
+  const mx=(ax+bx)/2,my=(ay+by)/2,vert=Math.abs(dx)<1;
+  lb+=`<text class="bpk${x?' x':''}" x="${mx+(vert?8:0)}" y="${my+(vert?4:-6)}" text-anchor="${vert?'start':'middle'}">${n(A9.bw/100*m,4)}</text>`}
+ const[p1x,p1y]=pos(1),[pNx,pNy]=pos(N);
+ s+=`<path class="wire" d="M8 ${p1y+sz*0.62}H${p1x}M8 ${pNy+sz*0.38}H${pNx}" style="stroke-width:3"/><text class="elb" x="8" y="${p1y+sz*0.62-8}">พอร์ต 1</text><text class="elb" x="8" y="${pNy+sz*0.38+20}">พอร์ต 2</text>`;
+ svg.innerHTML=ln+s+lb;
+ $('bplhint').innerHTML='เส้นน้ำเงิน = คัปปลิงหลัก · เส้นประแดง = คัปปลิงไขว้ (เครื่องหมายตรงข้าม) ตัวเลข = k<sub>ij</sub> <span class="en">Blue = main-line coupling, dashed red = cross coupling with opposite sign; numbers are k<sub>ij</sub>. Feeds are tapped lines. Resonators with no line between them must be spaced so they barely couple.</span>';
+}
+function tbl(head,rows){return `<table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'?`<td class="${c.c}">${c.v}</td>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`}
+function ui(){
+ for(const c of document.querySelectorAll('#filt .concept'))c.hidden=c.dataset.c!==A9.type;
+ const el=A9.type==='el',N=A9.N,two=el&&N>=6;
+ $('bpnpl').hidden=!el;$('bpz1').hidden=!el;$('bpz2').hidden=!(two&&A9.np===2);$('bpzrl').hidden=!el;
+ $('bpnp').disabled=!two;if(!two)$('bpnp').value='1';
+ $('obpw1').textContent=n(A9.w1,2);$('obpw2').textContent=n(A9.w2,2);
+ const RL=Math.min(40,Math.max(5,A9.rl)),FBW=A9.bw/100,er=A9.er,h=A9.h,lam0=299.792458/A9.f0;
+ const zs=ZS(),D=design(N,RL,zs),Dc=el?design(N,RL,[]):null,M=D.M;
+ const ripple=-10*Math.log10(1-Math.pow(10,-RL/10)),wt=1.5,at=-s21(D,wt)[0],atc=Dc?-s21(Dc,wt)[0]:null;
+ const vd=$('bpvd');vd.className='verdict ok';
+ vd.innerHTML=el?`ที่ Ω = 1.5 (${n(fOf(wt),3)} GHz) ลดทอน ${n(at,1)} dB เทียบกับเชบีเชฟ ${n(atc,1)} dB · Rejection at Ω = 1.5: ${n(at,1)} dB vs ${n(atc,1)} dB for Chebyshev, same N`:`ที่ Ω = 1.5 (${n(fOf(wt),3)} GHz) ลดทอน ${n(at,1)} dB · Rejection at Ω = 1.5: ${n(at,1)} dB, all-pole response`;
+ const tz=zs.filter(z=>z>0).sort((a,b)=>a-b);
+ readouts($('bpr1'),[[`${n(fOf(-1),3)}–${n(fOf(1),3)}`,'แถบผ่าน (GHz)','passband edges'],[n(ripple,3)+' dB','ริปเปิล','passband ripple'],
+  ...(tz.length?[[tz.map(z=>`${n(fOf(-z),3)} / ${n(fOf(z),3)}`).join('<br>'),'ศูนย์การส่งผ่าน (GHz)','TZ frequencies']]:[]),
+  [n(1/(FBW*M[0][1]**2),2),'Q<sub>e</sub>','external Q'],[n(1/Math.sqrt(10**(RL/10)-1),4),'ε','ripple constant']]);
+ const lab=i=>i===0?'S':i===N+1?'L':String(i);
+ $('bpM').innerHTML=tbl(['',...M.map((_,j)=>lab(j))],M.map((r,i)=>[`<b>${lab(i)}</b>`,...r.map((v,j)=>({v:v?n(v,4):'0',c:v?(Math.abs(i-j)>1&&i&&j&&i<=N&&j<=N?'x':''):'z'}))]));
+ if(!el){
+  $('bplh').innerHTML='โครงร่างเส้นคู่ขนาน <small>Parallel-coupled line layout</small>';$('bpdh').innerHTML='ขนาดแต่ละช่วง <small>Section dimensions</small>';
+  const q=Math.PI*FBW/2,Z0=A9.z0,J=[];
+  for(let k=0;k<=N;k++){const m=Math.abs(M[k][k+1]),jz=(k===0||k===N)?Math.sqrt(q)*m:q*m,Ze=Z0*(1+jz+jz*jz),Zo=Z0*(1-jz+jz*jz),c=cpl(Ze,Zo,er);
+   const ee=eeff(c.u,er);J.push({jz,Ze,Zo,W:c.u*h,S:c.s*h,L:lam0/4/Math.sqrt(ee)})}
+  layCh(J);
+  const bad=J.some(j=>!(j.S>0)||!(j.W>0));
+  $('bpD').innerHTML=tbl(['ช่วง j','JZ<sub>0</sub>','Z<sub>0e</sub> (Ω)','Z<sub>0o</sub> (Ω)','W (mm)','S (mm)','ℓ (mm)'],J.map((j,k)=>[k+1,n(j.jz,4),n(j.Ze,2),n(j.Zo,2),j.W>0?mm(j.W):'—',j.S>0?mm(j.S):'—',mm(j.L)]));
+  if(bad||J.some(j=>j.S<0.15)){vd.className='verdict bad';vd.innerHTML+=` · <span>ช่องว่างแคบเกินไป · Gap under 0.15 mm is hard to etch; lower FBW or use a thicker substrate</span>`}
+  const wf=wh(Z0,er)*h;$('bpD').insertAdjacentHTML('beforeend',`<p class="note" style="margin:8px 12px">สายป้อน Z<sub>0</sub>: W = ${mm(wf)} mm · ℓ ใช้ ε<sub>eff</sub> ของเส้นเดี่ยวความกว้าง W จึงเป็นค่าประมาณ · Feed line W = ${mm(wf)} mm. ℓ uses the single-line ε<sub>eff</sub>, so it is approximate.</p>`);
+ }else{
+  $('bplh').innerHTML='โทโพโลยีเรโซเนเตอร์ open-loop <small>Open-loop resonator topology (folded)</small>';$('bpdh').innerHTML='ค่าการออกแบบ <small>Design values</small>';
+  layEl(D);
+  const u=wh(A9.zr,er),ee=eeff(u,er),lg=lam0/Math.sqrt(ee),L=lg/2,Qe=1/(FBW*M[0][1]**2);
+  const sn=Math.PI/2*(A9.z0/A9.zr)/Qe,tp=sn<=1?L/Math.PI*Math.asin(Math.sqrt(sn)):NaN;
+  const rows=[];for(let i=1;i<=N;i++)for(let j=i+1;j<=N;j++)if(M[i][j]){const x=j!==i+1;rows.push([`k<sub>${i},${j}</sub>`,n(M[i][j],4),{v:n(FBW*M[i][j],4),c:x?'x':''},x?(M[i][j]<0?'ไขว้ · cross, opposite sign':'ไขว้ · cross, same sign'):'หลัก · main line'])}
+  $('bpD').innerHTML=tbl(['คัปปลิง','M<sub>ij</sub>','k<sub>ij</sub> = FBW·M','ชนิด · type'],rows)+
+   tbl(['เรโซเนเตอร์ · resonator',''],[['W (Z<sub>r</sub> = '+n(A9.zr,0)+' Ω)',mm(u*h)+' mm'],['ε<sub>eff</sub>',n(ee,3)],['ความยาว ≈ λ<sub>g</sub>/2 · loop length',mm(L)+' mm'],['ด้านสี่เหลี่ยม ≈ ℓ/4 · square side',mm(L/4)+' mm'],
+    ['Q<sub>e</sub> = 1/(FBW·M<sub>S1</sub>²)',n(Qe,2)],['จุดแท็ปจากกึ่งกลาง · tap from loop midpoint',isFinite(tp)?mm(tp)+' mm':'แท็ปไม่ได้ · use a coupled-line feed'],['สายป้อน · feed W',mm(wh(A9.z0,er)*h)+' mm']]);
+  $('bpD').insertAdjacentHTML('beforeend',`<p class="note" style="margin:8px 12px">ช่องว่างระหว่างเรโซเนเตอร์หาจากการจำลอง EM ให้ได้ k<sub>ij</sub> ตามตาราง · Find each gap in EM so the two split peaks give k = (f<sub>2</sub>² − f<sub>1</sub>²)/(f<sub>2</sub>² + f<sub>1</sub>²). The tap uses Q<sub>e</sub> = (π/2)(Z<sub>0</sub>/Z<sub>r</sub>)/sin²(πt/ℓ).</p>`);
+ }
+ plot(D,Dc);
+ save('mw9',A9);
+}
+$('bptype').addEventListener('click',e=>{const b=e.target.closest('button');if(b){A9.type=b.dataset.m;set9();ui()}});
+$('bpN').addEventListener('change',e=>{A9.N=+e.target.value;ui()});
+$('bpnp').addEventListener('change',e=>{A9.np=+e.target.value;ui()});
+$('bprl').addEventListener('input',e=>{const v=num(e.target,A9.rl);if(v>=5&&v<=40){A9.rl=v;ui()}});
+for(const k of ['w1','w2'])$('bp'+k).addEventListener('input',e=>{A9[k]=+e.target.value;ui()});
+const lim={f0:[0.05,100],bw:[0.5,40],z0:[10,200],er:[1,30],h:[0.05,10],zr:[20,130]};
+for(const k in lim)$('bp'+k).addEventListener('input',e=>{const v=num(e.target,A9[k]);if(v>=lim[k][0]&&v<=lim[k][1]){A9[k]=v;ui()}});
+set9();
+return ui;
+})();
+
+/* ---------- Power amplifier (pa.js) ---------- */
+const uiPa=PAtab({$,C,add,sub,div,sc,ab,ONE,n,fz,fp,lnet,schem,grid,pick,drag,samp,readouts,load,save});
+
+/* ---------- Dividers and couplers (coup.js) ---------- */
+const uiCoup=COUPtab({$,n,readouts,load,save});
+
+/* ---------- Patch antenna (patch.js, uses COUPmath from coup.js) ---------- */
+const uiPatch=PATCHtab({$,n,readouts,load,save,grid});
+
+/* ---------- Phased array (array.js, uses PATCHmath and COUPmath) ---------- */
+const uiArray=ARRAYtab({$,n,readouts,load,save,toLink:G=>{A4.b.gt=+G.toFixed(2);location.hash='#link';route();goB()}});
+
 /* ---------- routing & resize ---------- */
-const TABS=['waves','smith','amp','stab','gain','link'];
-function route(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):TABS[0];for(const k of TABS){$(k).hidden=k!==t;const a=$('n-'+k);if(k===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}({smith:draw1,waves:draw2,amp:ui3,gain:ui5,stab:ui7,link:ui4})[t]()}
+const TABS=['waves','smith','coup','filt','amp','stab','gain','lna','pa','patch','array','link'];
+function route(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):TABS[0];for(const k of TABS){$(k).hidden=k!==t;const a=$('n-'+k);if(k===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}({smith:draw1,waves:draw2,amp:ui3,gain:ui5,stab:ui7,link:ui4,filt:uiFilt,pa:uiPa,coup:uiCoup,patch:uiPatch,array:uiArray,lna:()=>{} /* lna.js redraws itself when shown */})[t]()}
 addEventListener('hashchange',route);
-const ro=new ResizeObserver(()=>{if(!$('smith').hidden)draw1();if(!$('waves').hidden)draw2();if(!$('amp').hidden)ui3();if(!$('link').hidden)draw4();if(!$('gain').hidden)ui5();if(!$('stab').hidden)ui7()});
-for(const el of [sc1,wv,scS,scL,$('apat'),$('sgeo'),$('fprof'),$('kS'),$('kL'),$('tS'),$('tL'),$('tF')])ro.observe(el);
+const ro=new ResizeObserver(()=>{if(!$('smith').hidden)draw1();if(!$('waves').hidden)draw2();if(!$('amp').hidden)ui3();if(!$('link').hidden)draw4();if(!$('gain').hidden)ui5();if(!$('stab').hidden)ui7();if(!$('filt').hidden)uiFilt()});
+for(const el of [sc1,wv,scS,scL,$('apat'),$('sgeo'),$('fprof'),$('kS'),$('kL'),$('tS'),$('tL'),$('tF'),$('bpP')])ro.observe(el);
 set1();ui1();set2();ui2();set3();ui3();route();requestAnimationFrame(tick);
 }
 </script>

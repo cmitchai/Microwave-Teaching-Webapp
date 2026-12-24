@@ -186,7 +186,7 @@ $('array').innerHTML=`<style>
    <label id="ar-lps-l">การสูญเสียตัวเลื่อนเฟส (dB) <small>Phase-shifter loss</small><input id="ar-lps" type="number" step="any" min="0" inputmode="decimal"></label>
   </fieldset>
   <div class="bptb" id="ar-tab" style="margin-bottom:10px"></div>
-  <div class="row"><button class="btn pri" id="ar-use">ใช้อัตราขยายนี้ในงบลิงก์ · Use this gain in the link budget</button></div>
+  <div class="row"><button class="btn pri" id="ar-use">ใช้อัตราขยายนี้ใน Link Budget · Use this gain in the link budget</button></div>
   <div class="concept">
    <h3>แนวคิด <small>Concept</small></h3>
    <p class="f">AF = Σ a<sub>mn</sub>·e<sup>j[k(m·d<sub>x</sub>·u + n·d<sub>y</sub>·v) + β<sub>mn</sub>]</sup>, &nbsp;β<sub>mn</sub> = −k(m·d<sub>x</sub>·u<sub>0</sub> + n·d<sub>y</sub>·v<sub>0</sub>)</p>

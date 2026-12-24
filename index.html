@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M5RHDJVL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Microwave teaching lab</title>
+<title>Microwave Engineering Learning Platform</title>
 <meta name="claude:search" content="An interactive microwave engineering teaching app with twelve tabs: a Smith chart for impedance matching with single-stub and L-network solutions, an animated transmission line showing incident, reflected and standing waves, an RF amplifier design tool with stability circles and transducer gain from S-parameters, an amplifier design tab using constant gain circles (unilateral GS and GL, operating power gain and available power gain circles), a stabilization tab that checks K, delta and mu with stability circles and adds series or shunt resistors at the input or output to make a potentially unstable transistor unconditionally stable, including a mu-versus-frequency check from a Touchstone file, a power divider and coupler tab that designs microstrip Wilkinson dividers, branch-line and rat-race couplers with a scaled layout and S-parameters, a bandpass filter tab that synthesizes Chebyshev parallel-coupled-line microstrip filters and quasi-elliptic (elliptic-type) filters with cross-coupled open-loop resonators, showing the coupling matrix, transmission zeros, coupling coefficients, external Q and microstrip dimensions, a low-noise amplifier (LNA) tab with noise and gain circles, a noise-gain trade-off curve and matching networks, a power amplifier tab with class A, AB, B and C load lines, load-pull contours, output matching, a power sweep with P1dB and PAE, and Doherty back-off efficiency, a microstrip patch antenna tab for linear and circular polarization (truncated corners, nearly square, or dual feed with a hybrid) showing a scaled layout, S11, axial ratio, radiation pattern and gain, a phased-array tab that builds a planar array from that patch with beam steering, grating lobes, side-lobe tapers, phase-shifter bits and EIRP, and a link budget tab with a signal-level waterfall, dish antenna gain and pattern, cascaded noise temperature and G/T, satellite slant range, and Fresnel zone clearance. Students click the Smith chart or type values and every result updates live, in Thai and English. Cobalt and white engineering-datasheet look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,21 +37,21 @@ nav a[aria-current=page] span{color:var(--mut)}
 </style>
 <header class="band">
  <div class="wrap">
-  <h1>Microwave teaching lab</h1>
+  <h1>Microwave Engineering Learning Platform</h1>
   <p>ห้องปฏิบัติการไมโครเวฟแบบโต้ตอบ สำหรับวิชาวิศวกรรมไมโครเวฟ — คลิก ลาก หรือพิมพ์ค่า แล้วดูผลเปลี่ยนทันที</p>
   <nav>
    <a href="#waves" id="n-waves">1 · คลื่นในสายส่ง<span>Week 2 · Transmission line waves</span></a>
    <a href="#smith" id="n-smith">2 · สมิธชาร์ตและการแมตช์<span>Week 2 · Smith chart &amp; matching</span></a>
    <a href="#coup" id="n-coup">3 · วงจรแบ่งกำลังและคัปเปลอร์<span>Week 5 · Divider &amp; coupler design</span></a>
-   <a href="#filt" id="n-filt">4 · ตัวกรองแถบผ่าน<span>Week 5 · Coupled-line bandpass filter</span></a>
+   <a href="#filt" id="n-filt">4 · วงจรกรองแถบความถี่ผ่าน<span>Week 5 · Coupled-line bandpass filter</span></a>
    <a href="#amp" id="n-amp">5 · เสถียรภาพและวงจรขยาย<span>Week 4–6 · S-parameters, stability &amp; amplifier</span></a>
-   <a href="#stab" id="n-stab">6 · ทำให้เสถียร<span>Week 6 · Stabilization</span></a>
+   <a href="#stab" id="n-stab">6 · Transistor Stabilising<span>Week 6</span></a>
    <a href="#gain" id="n-gain">7 · วงกลมอัตราขยายคงที่<span>Week 6–7 · Gain circle design</span></a>
    <a href="#lna" id="n-lna">8 · ออกแบบ LNA<span>Week 7 · Low-noise amplifier design</span></a>
    <a href="#pa" id="n-pa">9 · วงจรขยายกำลัง<span>Week 7 · Power amplifier design</span></a>
    <a href="#patch" id="n-patch">10 · สายอากาศแพตช์<span>Week 9–10 · Patch antenna, linear &amp; CP</span></a>
    <a href="#array" id="n-array">11 · สายอากาศเฟสอาร์เรย์<span>Extra topic · Phased array of patches</span></a>
-   <a href="#link" id="n-link">12 · งบประมาณลิงก์<span>Week 9–12 · Link budget</span></a>
+   <a href="#link" id="n-link">12 · Link Budget<span>Week 9–12</span></a>
   </nav>
  </div>
 </header>
@@ -346,7 +340,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
   </div>
  </div>
  <div>
-  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">การทำให้ทรานซิสเตอร์เสถียร <small>Stabilization with resistive loading</small></h2>
+  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">Transistor Stabilising <small>With resistive loading</small></h2>
   <div class="sp" id="tsp"><span></span><small>ขนาด |S|</small><small>มุม (°)</small></div>
   <fieldset>
    <label>ความถี่ f (GHz)<input id="tf" type="number" step="any" min="0.001" inputmode="decimal"></label>
@@ -411,7 +405,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
   <div class="bptb" id="bpM"></div>
  </div>
  <div>
-  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">ตัวกรองแถบผ่านไมโครสตริป <small>Coupled-resonator bandpass filter</small></h2>
+  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">วงจรกรองแถบความถี่ผ่านไมโครสตริป <small>Coupled-resonator bandpass filter</small></h2>
   <div class="row seg" id="bptype">
    <button class="btn" data-m="el">อิลลิปติกแบบกึ่ง<span>Quasi-elliptic · cross-coupled open-loop</span></button>
    <button class="btn" data-m="ch">เชบีเชฟ<span>Chebyshev · parallel-coupled lines</span></button>
@@ -455,7 +449,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
 
 <style>
 .seg .btn[aria-pressed=true]{background:var(--cob);color:#fff}
-.seg .btn{display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.seg .btn{display:flex;flex-direction:column;justify-content:center;line-height:1.2;text-align:left}
 .seg .btn span{font-size:13px;font-weight:400;opacity:.8}
 .wf{display:grid;gap:3px;margin:0 0 6px}
 .wr{display:grid;grid-template-columns:9em minmax(0,1fr) 6.4em;gap:10px;align-items:center;font-size:15px}
@@ -494,9 +488,9 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
 <section id="array" class="band" hidden></section>
 
 <section id="link" class="band" hidden><div class="wrap">
- <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:12px">งบประมาณลิงก์ <small>Link budget</small></h2>
+ <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:12px">Link Budget</h2>
  <div class="row seg" id="lsub">
-  <button class="btn" data-p="bud">งบลิงก์<span>Link budget</span></button>
+  <button class="btn" data-p="bud">Link Budget</button>
   <button class="btn" data-p="ant">สายอากาศ<span>Antenna gain</span></button>
   <button class="btn" data-p="noi">สัญญาณรบกวน<span>Noise &amp; G/T</span></button>
   <button class="btn" data-p="sat">ระยะดาวเทียม<span>Satellite geometry</span></button>
@@ -605,7 +599,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
    </fieldset>
    <p class="note">ค่าตัวอย่าง: LNB จานดาวเทียม Ku-band · sample Ku-band LNB chain</p>
    <div class="read" id="r7"></div>
-   <div class="row"><button class="btn pri" id="n-use">ใช้ T<sub>sys</sub> และ G<sub>r</sub> ในงบลิงก์ · Use in link budget</button></div>
+   <div class="row"><button class="btn pri" id="n-use">ใช้ T<sub>sys</sub> และ G<sub>r</sub> ใน Link Budget · Use in link budget</button></div>
   </div>
  </div>
 
@@ -624,7 +618,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
    <div class="row" id="s-pre"><button class="btn" data-h="35786">GEO 35 786 km</button><button class="btn" data-h="20200">MEO (GPS) 20 200 km</button><button class="btn" data-h="550">LEO 550 km</button></div>
    <input id="s-er" type="range" min="0" max="90" step="0.5" aria-label="Elevation angle slider">
    <div class="read" id="r8" style="margin-top:14px"></div>
-   <div class="row"><button class="btn pri" id="s-use">ใช้ระยะ d และ f ในงบลิงก์ · Use in link budget</button></div>
+   <div class="row"><button class="btn pri" id="s-use">ใช้ระยะ d และ f ใน Link Budget · Use in link budget</button></div>
    <div class="concept">
     <h3>แนวคิด <small>Concept</small></h3>
     <p class="f">d = √((R<sub>E</sub>+h)² − R<sub>E</sub>²cos²E) − R<sub>E</sub> sin E, &nbsp;R<sub>E</sub> = 6378 km</p>
@@ -660,7 +654,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
    </fieldset>
    <div class="verdict" id="fvd"></div>
    <div class="read" id="r9"></div>
-   <div class="row"><button class="btn pri" id="f-use">ใช้ d, f และการสูญเสียเลี้ยวเบนในงบลิงก์ · Use in link budget</button></div>
+   <div class="row"><button class="btn pri" id="f-use">ใช้ d, f และการสูญเสียเลี้ยวเบนใน Link Budget · Use in link budget</button></div>
   </div>
  </div>
 </div></section>

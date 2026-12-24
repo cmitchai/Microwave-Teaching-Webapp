@@ -24,7 +24,7 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
 </style>
 </head>
 <body>
- 
+  
 <script src="app.js?v=1.0"></script>
 </body>
 </html>
@@ -42,7 +42,7 @@ nav a[aria-current=page] span{color:var(--mut)}
 <header class="band">
  <div class="wrap">
   <h1>Microwave Engineering Learning Platform</h1>
-  <p>ห้องปฏิบัติการไมโครเวฟแบบโต้ตอบ สำหรับวิชาวิศวกรรมไมโครเวฟ — คลิก ลาก หรือพิมพ์ค่า แล้วดูผลเปลี่ยนทันที</p>
+  <p>แพลตฟอร์มเรียนรู้วิศวกรรมไมโครเวฟ — คลิกหรือพิมพ์ค่า แล้วสังเกตผลที่ได้</p>
   <nav>
    <a href="#waves" id="n-waves">1 · คลื่นในสายส่ง<span>Week 2 · Transmission line waves</span></a>
    <a href="#smith" id="n-smith">2 · สมิธชาร์ตและการแมตช์<span>Week 2 · Smith chart &amp; matching</span></a>
@@ -51,7 +51,7 @@ nav a[aria-current=page] span{color:var(--mut)}
    <a href="#amp" id="n-amp">5 · เสถียรภาพและวงจรขยาย<span>Week 4–6 · S-parameters, stability &amp; amplifier</span></a>
    <a href="#stab" id="n-stab">6 · Transistor Stabilising<span>Week 6</span></a>
    <a href="#gain" id="n-gain">7 · วงกลมอัตราขยายคงที่<span>Week 6–7 · Gain circle design</span></a>
-   <a href="#lna" id="n-lna">8 · ออกแบบ LNA<span>Week 7 · Low-noise amplifier design</span></a>
+   <a href="#lna" id="n-lna">8 · วงจรขยายแบบสัญญาณรบกวนต่ำ<span>Week 7 · Low-noise amplifier design</span></a>
    <a href="#pa" id="n-pa">9 · วงจรขยายกำลัง<span>Week 7 · Power amplifier design</span></a>
    <a href="#patch" id="n-patch">10 · สายอากาศแพตช์<span>Week 9–10 · Patch antenna, linear &amp; CP</span></a>
    <a href="#array" id="n-array">11 · สายอากาศเฟสอาร์เรย์<span>Extra topic · Phased array of patches</span></a>
@@ -127,8 +127,8 @@ input:focus,select:focus{border-color:var(--cob)}
   <div class="read" id="r1"></div>
   <label style="margin-bottom:12px">วิธีแมตช์ <small>Matching method</small>
    <select id="meth">
-    <option value="open">สตับขนานเดี่ยว ปลายเปิด · Single shunt stub, open</option>
-    <option value="short">สตับขนานเดี่ยว ปลายลัดวงจร · Single shunt stub, short</option>
+    <option value="open">สตับขนานแบบเปิดปลาย · Single shunt stub, open</option>
+    <option value="short">สตับขนานแบบลัดปลาย · Single shunt stub, short</option>
     <option value="lnet">วงจร L (L, C) · Lumped L-network</option>
    </select>
   </label>
@@ -137,7 +137,7 @@ input:focus,select:focus{border-color:var(--cob)}
   <div class="concept">
    <h3>แนวคิด <small>Concept</small></h3>
    <p class="f">Γ = (Z<sub>L</sub> − Z<sub>0</sub>) / (Z<sub>L</sub> + Z<sub>0</sub>) &nbsp;·&nbsp; VSWR = (1 + |Γ|) / (1 − |Γ|)</p>
-   <p>เส้นประสีน้ำเงินคือวงกลม |Γ| คงที่ (VSWR คงที่) การเดินบนสายส่งไปทางแหล่งจ่ายคือการหมุนตามเข็มนาฬิกา 2βd ส่วนสตับขนานหรือตัวเก็บประจุ/ตัวเหนี่ยวนำ จะเลื่อนจุดตามวงกลม g หรือ r คงที่จนถึงจุดศูนย์กลาง (Γ = 0) <span class="en">Red path = the matching steps: rotate toward the generator, then cancel the reactance.</span></p>
+   <p>เส้นประสีน้ำเงินคือวงกลม |Γ| คงที่ (VSWR คงที่) เคลื่อนบนสายส่งไปทางแหล่งจ่าย (หมุนตามเข็มนาฬิกา) 2βd ส่วนสตับขนานหรือตัวเก็บประจุ/ตัวเหนี่ยวนำ จะเลื่อนจุดตามวงกลม g หรือ r คงที่จนถึงจุดศูนย์กลาง (Γ = 0) <span class="en">Red path = the matching steps: rotate toward the generator, then cancel the reactance.</span></p>
   </div>
  </div>
 </div></section>
@@ -165,7 +165,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
  <div class="wtools">
   <div>
    <fieldset>
-    <legend>โหลดปลายสาย <small>Load at z = 0</small></legend>
+    <legend>โหลดที่ปลายสาย <small>Load at z = 0</small></legend>
     <label>R<sub>L</sub> (Ω) <small>พิมพ์ ∞ สำหรับวงจรเปิด</small><input id="wr" type="text" inputmode="decimal"></label>
     <label>X<sub>L</sub> (Ω)<input id="wx" type="text" inputmode="decimal"></label>
     <label>Z<sub>0</sub> (Ω)<input id="wz0" type="number" step="any" min="1"></label>
@@ -178,7 +178,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
    <div class="concept">
     <h3>แนวคิด <small>Concept</small></h3>
     <p class="f">V(z) = V<sub>0</sub><sup>+</sup>(e<sup>−jβz</sup> + Γ e<sup>jβz</sup>) &nbsp;·&nbsp; |V|<sub>max</sub>/|V|<sub>min</sub> = VSWR</p>
-    <p>คลื่นสีน้ำเงินวิ่งไปหาโหลด คลื่นสีแดงสะท้อนกลับ ผลรวม (สีดำ) แกว่งอยู่ภายในเส้นประ |V(z)| ซึ่งไม่ขยับ นั่นคือคลื่นนิ่ง จุด V<sub>min</sub> ห่างกันทุก λ/2 <span class="en">Short or open loads give full standing waves; a matched load gives a pure travelling wave.</span></p>
+    <p>คลื่นสีน้ำเงินวิ่งหาโหลด คลื่นสีแดงสะท้อนกลับ ผลรวมคลื่น (สีดำ) แกว่งอยู่ภายในเส้นประ |V(z)| คือคลื่นนิ่ง จุด V<sub>min</sub> ห่างกันทุก λ/2 <span class="en">Short or open loads give full standing waves; a matched load gives a pure travelling wave.</span></p>
    </div>
   </div>
  </div>

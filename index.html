@@ -38,7 +38,7 @@ nav a[aria-current=page] span{color:var(--mut)}
 <header class="band">
  <div class="wrap">
   <h1>Microwave Engineering Learning Platform</h1>
-  <p>แพลตฟอร์มเรียนรู้วิศวกรรมไมโครเวฟ — คลิกหรือพิมพ์ค่า แล้วสังเกตผลที่ได้</p>
+  <p>แพลตฟอร์มเรียนรู้วิศวกรรมไมโครเวฟ — คลิกหรือพิมพ์ค่าแล้วสังเกตผลและกราฟที่ได้</p>
   <nav>
    <a href="#waves" id="n-waves">1 · คลื่นในสายส่ง<span>Week 2 · Transmission line waves</span></a>
    <a href="#smith" id="n-smith">2 · สมิธชาร์ตและการแมตช์<span>Week 2 · Smith chart &amp; matching</span></a>
@@ -113,15 +113,15 @@ input:focus,select:focus{border-color:var(--cob)}
   <p class="hint">คลิกหรือลากบนชาร์ตเพื่อย้ายโหลด · <span class="en">Click or drag on the chart to move the load</span></p>
  </div>
  <div>
-  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">การแมตช์อิมพีแดนซ์ <small>Impedance matching</small></h2>
+  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">การแมตช์อิมพีแดนซ์ (Impedance matching) </h2>
   <fieldset>
-   <legend>โหลด <small>Load</small></legend>
+   <legend>โหลด </legend>
    <label>R<sub>L</sub> (Ω)<input id="rl" type="number" step="any" inputmode="decimal"></label>
    <label>X<sub>L</sub> (Ω)<input id="xl" type="number" step="any" inputmode="decimal"></label>
    <label>Z<sub>0</sub> (Ω)<input id="z0" type="number" step="any" min="1" inputmode="decimal"></label>
    <label>ความถี่ f (GHz)<input id="f1" type="number" step="any" min="0.001" inputmode="decimal"></label>
   </fieldset>
-  <p class="note">ค่าเริ่มต้นเป็นค่าตัวอย่าง (Z<sub>L</sub> = 60 − j80 Ω, 2 GHz) · <span>sample values</span></p>
+  <p class="note">ค่าเริ่มต้นเป็นค่าตัวอย่าง (Z<sub>L</sub> = 60 − j80 Ω, 2 GHz) · </p>
   <div class="read" id="r1"></div>
   <label style="margin-bottom:12px">วิธีแมตช์ <small>Matching method</small>
    <select id="meth">

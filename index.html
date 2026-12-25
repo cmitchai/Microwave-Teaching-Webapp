@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Microwave Engineering Learning Platform</title>
-<meta name="claude:search" content="An interactive microwave engineering teaching app with twelve tabs: a Smith chart for impedance matching with single-stub and L-network solutions, an animated transmission line showing incident, reflected and standing waves, an RF amplifier design tool with stability circles and transducer gain from S-parameters, an amplifier design tab using constant gain circles (unilateral GS and GL, operating power gain and available power gain circles), a stabilization tab that checks K, delta and mu with stability circles and adds series or shunt resistors at the input or output to make a potentially unstable transistor unconditionally stable, including a mu-versus-frequency check from a Touchstone file, a power divider and coupler tab that designs microstrip Wilkinson dividers, branch-line and rat-race couplers with a scaled layout and S-parameters, a bandpass filter tab that synthesizes Chebyshev parallel-coupled-line microstrip filters and quasi-elliptic (elliptic-type) filters with cross-coupled open-loop resonators, showing the coupling matrix, transmission zeros, coupling coefficients, external Q and microstrip dimensions, a low-noise amplifier (LNA) tab with noise and gain circles, a noise-gain trade-off curve and matching networks, a power amplifier tab with class A, AB, B and C load lines, load-pull contours, output matching, a power sweep with P1dB and PAE, and Doherty back-off efficiency, a microstrip patch antenna tab for linear and circular polarization (truncated corners, nearly square, or dual feed with a hybrid) showing a scaled layout, S11, axial ratio, radiation pattern and gain, a phased-array tab that builds a planar array from that patch with beam steering, grating lobes, side-lobe tapers, phase-shifter bits and EIRP, and a link budget tab with a signal-level waterfall, dish antenna gain and pattern, cascaded noise temperature and G/T, satellite slant range, and Fresnel zone clearance. Students click the Smith chart or type values and every result updates live, in Thai and English. Cobalt and white engineering-datasheet look.">
+<meta name="claude:search" content="An interactive microwave engineering teaching app with fourteen tabs: a Smith chart for impedance matching with single-stub and L-network solutions, an animated transmission line showing incident, reflected and standing waves, an RF amplifier design tool with stability circles and transducer gain from S-parameters, an amplifier design tab using constant gain circles (unilateral GS and GL, operating power gain and available power gain circles), a stabilization tab that checks K, delta and mu with stability circles and adds series or shunt resistors at the input or output to make a potentially unstable transistor unconditionally stable, including a mu-versus-frequency check from a Touchstone file, a power divider and coupler tab that designs microstrip Wilkinson dividers, branch-line and rat-race couplers with a scaled layout and S-parameters, a bandpass filter tab that synthesizes Chebyshev parallel-coupled-line microstrip filters and quasi-elliptic (elliptic-type) filters with cross-coupled open-loop resonators, showing the coupling matrix, transmission zeros, coupling coefficients, external Q and microstrip dimensions, a low-noise amplifier (LNA) tab with noise and gain circles, a noise-gain trade-off curve and matching networks, a power amplifier tab with class A, AB, B and C load lines, load-pull contours, output matching, a power sweep with P1dB and PAE, and Doherty back-off efficiency, a PA nonlinearity tab that shows constellation distortion, EVM, spectral regrowth and ACLR for QPSK to 4096QAM, APSK, OFDM and DFT-s-OFDM signals with AM/AM and AM/PM models, back-off and predistortion, a mixer design tab with a frequency plan (image and spurious responses), a harmonic balance solver that students step through on a Schottky diode, a rat-race single-balanced diode mixer with matching and dimensions, and conversion loss, P1dB and IP3, a microstrip patch antenna tab for linear and circular polarization (truncated corners, nearly square, or dual feed with a hybrid) showing a scaled layout, S11, axial ratio, radiation pattern and gain, a phased-array tab that builds a planar array from that patch with beam steering, grating lobes, side-lobe tapers, phase-shifter bits and EIRP, and a link budget tab with a signal-level waterfall, dish antenna gain and pattern, cascaded noise temperature and G/T, satellite slant range, and Fresnel zone clearance. Students click the Smith chart or type values and every result updates live, in Thai and English. Cobalt and white engineering-datasheet look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
@@ -24,10 +24,6 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
 </style>
 </head>
 <body>
-  
-<script src="app.js?v=1.0"></script>
-</body>
-</html>
 
 <style>
 header{background:#1240e0;color:#fff;padding-bottom:0}
@@ -53,9 +49,11 @@ nav a[aria-current=page] span{color:var(--mut)}
    <a href="#gain" id="n-gain">7 · วงกลมอัตราขยายคงที่<span>Week 6–7 · Gain circle design</span></a>
    <a href="#lna" id="n-lna">8 · วงจรขยายแบบสัญญาณรบกวนต่ำ<span>Week 7 · Low-noise amplifier design</span></a>
    <a href="#pa" id="n-pa">9 · วงจรขยายกำลัง<span>Week 7 · Power amplifier design</span></a>
-   <a href="#patch" id="n-patch">10 · สายอากาศแพตช์<span>Week 9–10 · Patch antenna, linear &amp; CP</span></a>
-   <a href="#array" id="n-array">11 · สายอากาศเฟสอาร์เรย์<span>Extra topic · Phased array of patches</span></a>
-   <a href="#link" id="n-link">12 · Link Budget<span>Week 9–12</span></a>
+   <a href="#nl" id="n-nl">10 · PA Nonlinearity<span>Week 7 · Constellation &amp; spectral regrowth</span></a>
+   <a href="#mix" id="n-mix">11 · Mixer Design<span>Extra topic · Rat-race mixer &amp; harmonic balance</span></a>
+   <a href="#patch" id="n-patch">12 · สายอากาศแพตช์<span>Week 9–10 · Patch antenna, linear &amp; CP</span></a>
+   <a href="#array" id="n-array">13 · สายอากาศเฟสอาร์เรย์<span>Extra topic · Phased array of patches</span></a>
+   <a href="#link" id="n-link">14 · Link Budget<span>Week 9–12</span></a>
   </nav>
  </div>
 </header>
@@ -484,6 +482,10 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
 <section id="lna" hidden></section>
 <!-- Power amplifier tab: content, styles and code are in pa.js -->
 <section id="pa" class="band" hidden></section>
+<!-- PA nonlinearity tab: content, styles and code are in nl.js -->
+<section id="nl" class="band" hidden></section>
+<!-- Mixer design tab: content, styles and code are in mix.js -->
+<section id="mix" class="band" hidden></section>
 
 <!-- Patch antenna tab: content, styles and code are in patch.js -->
 <section id="patch" class="band" hidden></section>
@@ -668,6 +670,8 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
 <script src="array.js"></script>
 <script src="lna.js"></script>
 <script src="pa.js"></script>
+<script src="nl.js"></script>
+<script src="mix.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1559,6 +1563,12 @@ return ui;
 /* ---------- Power amplifier (pa.js) ---------- */
 const uiPa=PAtab({$,C,add,sub,div,sc,ab,ONE,n,fz,fp,lnet,schem,grid,pick,drag,samp,readouts,load,save});
 
+/* ---------- PA nonlinearity: constellation and spectral regrowth (nl.js) ---------- */
+const uiNl=NLtab({$,n,readouts,load,save});
+
+/* ---------- Mixer design and harmonic balance (mix.js, uses COUPmath from coup.js) ---------- */
+const uiMix=MIXtab({$,n,readouts,load,save});
+
 /* ---------- Dividers and couplers (coup.js) ---------- */
 const uiCoup=COUPtab({$,n,readouts,load,save});
 
@@ -1569,8 +1579,8 @@ const uiPatch=PATCHtab({$,n,readouts,load,save,grid});
 const uiArray=ARRAYtab({$,n,readouts,load,save,toLink:G=>{A4.b.gt=+G.toFixed(2);location.hash='#link';route();goB()}});
 
 /* ---------- routing & resize ---------- */
-const TABS=['waves','smith','coup','filt','amp','stab','gain','lna','pa','patch','array','link'];
-function route(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):TABS[0];for(const k of TABS){$(k).hidden=k!==t;const a=$('n-'+k);if(k===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}({smith:draw1,waves:draw2,amp:ui3,gain:ui5,stab:ui7,link:ui4,filt:uiFilt,pa:uiPa,coup:uiCoup,patch:uiPatch,array:uiArray,lna:()=>{} /* lna.js redraws itself when shown */})[t]()}
+const TABS=['waves','smith','coup','filt','amp','stab','gain','lna','pa','nl','mix','patch','array','link'];
+function route(){const t=TABS.includes(location.hash.slice(1))?location.hash.slice(1):TABS[0];for(const k of TABS){$(k).hidden=k!==t;const a=$('n-'+k);if(k===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}({smith:draw1,waves:draw2,amp:ui3,gain:ui5,stab:ui7,link:ui4,filt:uiFilt,pa:uiPa,nl:uiNl,mix:uiMix,coup:uiCoup,patch:uiPatch,array:uiArray,lna:()=>{} /* lna.js redraws itself when shown */})[t]()}
 addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>{if(!$('smith').hidden)draw1();if(!$('waves').hidden)draw2();if(!$('amp').hidden)ui3();if(!$('link').hidden)draw4();if(!$('gain').hidden)ui5();if(!$('stab').hidden)ui7();if(!$('filt').hidden)uiFilt()});
 for(const el of [sc1,wv,scS,scL,$('apat'),$('sgeo'),$('fprof'),$('kS'),$('kL'),$('tS'),$('tL'),$('tF'),$('bpP')])ro.observe(el);

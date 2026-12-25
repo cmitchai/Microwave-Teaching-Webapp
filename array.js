@@ -128,7 +128,7 @@ $('array').innerHTML=`<style>
 </style>
 <div class="wrap">
  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">ออกแบบสายอากาศเฟสอาร์เรย์จากแพตช์ <small>Phased-array antenna built from microstrip patches</small></h2>
- <div class="row"><button class="btn" id="ar-e1">8 × 8 · 10 GHz</button><button class="btn" id="ar-e2">1 × 8 · 2.4 GHz · FR-4</button><button class="btn" id="ar-e3">ดู grating lobe · d = 0.8λ</button><button class="btn" id="ar-e4">16 × 16 RHCP · 12 GHz</button><button class="btn" id="ar-imp">ใช้แพตช์จากแท็บ 10 · Use my patch from tab 10</button></div>
+ <div class="row"><button class="btn" id="ar-e1">8 × 8 · 10 GHz</button><button class="btn" id="ar-e2">1 × 8 · 2.4 GHz · FR-4</button><button class="btn" id="ar-e3">ดู grating lobe · d = 0.8λ</button><button class="btn" id="ar-e4">16 × 16 RHCP · 12 GHz</button><button class="btn" id="ar-imp">ใช้แพตช์จากแท็บ 12 · Use my patch from tab 12</button></div>
  <p class="note" id="ar-im" role="status" style="margin:-6px 0 12px"></p>
  <div class="tool">
  <div>
@@ -343,9 +343,9 @@ $('ar-lay').addEventListener('click',e=>{const g=e.target.closest('.are');if(!g)
 $('ar-on').addEventListener('click',()=>{S.a.off=[];ui()});
 $('ar-fit').addEventListener('click',()=>{S.a.dx=S.a.dy=Math.floor(98/(1+Math.sin(S.a.th*rad)))/100;fill();ui()});
 $('ar-use').addEventListener('click',()=>{if(last&&isFinite(last.G))toLink(last.G)});
-$('ar-imp').addEventListener('click',()=>{const p=load('mw14',{}),q=p.d;if(!q){$('ar-im').textContent='ยังไม่มีแพตช์ในแท็บ 10 · No patch saved yet. Open tab 10 first.';return}
+$('ar-imp').addEventListener('click',()=>{const p=load('mw14',{}),q=p.d;if(!q){$('ar-im').textContent='ยังไม่มีแพตช์ในแท็บ 12 · No patch saved yet. Open tab 12 first.';return}
  if(!(q.f0>=LIM.f0[0]&&q.f0<=LIM.f0[1]&&q.er<=LIM.er[1]&&q.h<=LIM.h[1])){$('ar-im').textContent='แพตช์นี้อยู่นอกช่วงของแท็บนี้ · That patch is outside this tab’s limits.';return}
- for(const k of ['f0','er','h','tan','W','z0'])S.d[k]=q[k];S.k=p.k;S.sense=q.sense;S.sub=(Object.entries(SUB).find(([,s])=>s.er===q.er&&s.h===q.h&&s.tan===q.tan)||['own'])[0];fill();ui();$('ar-im').textContent=`ใช้แพตช์ ${q.f0} GHz จากแท็บ 10 แล้ว · Now using the ${q.f0} GHz patch from tab 10.`});
+ for(const k of ['f0','er','h','tan','W','z0'])S.d[k]=q[k];S.k=p.k;S.sense=q.sense;S.sub=(Object.entries(SUB).find(([,s])=>s.er===q.er&&s.h===q.h&&s.tan===q.tan)||['own'])[0];fill();ui();$('ar-im').textContent=`ใช้แพตช์ ${q.f0} GHz จากแท็บ 12 แล้ว · Now using the ${q.f0} GHz patch from tab 12.`});
 $('ar-copy').addEventListener('click',()=>{const {A,w,d}=last.c,o=[`Phased array\t${A.nx} x ${A.ny}`,`f0\t${d.f0} GHz`,`Spacing\t${n(A.dx,3)} x ${n(A.dy,3)} mm`,`Beam\ttheta ${S.a.th} deg, phi ${S.a.ph} deg`,`Gain\t${n(last.G,2)} ${S.k==='lin'?'dBi':'dBic'}`,'','column\trow\tphase (deg)\tamplitude (dB)'];
  for(let m=0;m<A.nx;m++)for(let j=0;j<A.ny;j++){const i=m*A.ny+j;o.push(`${m+1}\t${j+1}\t${w.am[i]?n(((w.ph[i]/rad)%360+360)%360,1):'off'}\t${w.am[i]?n(20*Math.log10(w.am[i]),2):'off'}`)}
  navigator.clipboard.writeText(o.join('\n')).then(()=>{$('ar-msg').textContent='คัดลอกแล้ว · Copied'},()=>{$('ar-msg').textContent='คัดลอกไม่ได้ · Copy blocked'})});

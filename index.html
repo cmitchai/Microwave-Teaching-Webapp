@@ -133,7 +133,7 @@ input:focus,select:focus{border-color:var(--cob)}
   <div class="sols" id="sols1"></div>
   <div class="row"><button class="btn" id="ex1">ค่าตัวอย่าง · Load example</button></div>
   <div class="concept">
-   <h3>แนวคิด <small>Concept</small></h3>
+   <h3>แนวคิด </h3>
    <p class="f">Γ = (Z<sub>L</sub> − Z<sub>0</sub>) / (Z<sub>L</sub> + Z<sub>0</sub>) &nbsp;·&nbsp; VSWR = (1 + |Γ|) / (1 − |Γ|)</p>
    <p>เส้นประสีน้ำเงินคือวงกลม |Γ| คงที่ เคลื่อนบนสายส่งไปทางแหล่งจ่ายในทิศตามเข็มนาฬิการะยะ 2βd ส่วนสตับขนานหรือตัวเก็บประจุ/ตัวเหนี่ยวนำ จะเลื่อนจุดตามวงกลม g หรือ r คงที่จนถึงจุดศูนย์กลางของวงกลม <span class="en">Red path = the matching steps: rotate toward the generator, then cancel the reactance.</span></p>
   </div>
@@ -174,7 +174,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
   <div>
    <div class="read" id="r2"></div>
    <div class="concept">
-    <h3>แนวคิด <small>Concept</small></h3>
+    <h3>แนวคิด </h3>
     <p class="f">V(z) = V<sub>0</sub><sup>+</sup>(e<sup>−jβz</sup> + Γ e<sup>jβz</sup>) &nbsp;·&nbsp; |V|<sub>max</sub>/|V|<sub>min</sub> = VSWR</p>
     <p>คลื่นสีน้ำเงินวิ่งหาโหลด คลื่นสีแดงสะท้อนกลับ ผลรวมคลื่น (สีดำ) แกว่งอยู่ภายในเส้นประ |V(z)| คือคลื่นนิ่ง จุด V<sub>min</sub> ห่างกันทุก λ/2 <span class="en">Short or open loads give full standing waves; a matched load gives a pure travelling wave.</span></p>
    </div>
@@ -223,19 +223,19 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
   <fieldset>
    <label>ความถี่ f (GHz)<input id="af" type="number" step="any" min="0.001"></label>
    <label>Z<sub>0</sub> (Ω)<input id="az0" type="number" step="any" min="1"></label>
-   <label>ชุดตัวอย่าง <small>Example set</small><select id="apre"><option value="">—</option><option value="a">A: FET 4 GHz</option><option value="b">B: GaAs FET 1.9 GHz</option></select></label>
+   <label>ชุดตัวอย่าง <select id="apre"><option value="">—</option><option value="a">A: FET 4 GHz</option><option value="b">B: GaAs FET 1.9 GHz</option></select></label>
   </fieldset>
   <p class="note">ค่า S เริ่มต้นเป็นค่าตัวอย่าง · sample S-parameters</p>
   <fieldset>
    <label>เปิดไฟล์ Touchstone <small>.s2p</small><input id="s2p" type="file" accept=".s2p,.txt,.S2P" style="padding-top:8px"></label>
-   <label id="fsl" hidden>เลือกความถี่ <small>Frequency point</small><select id="fsel"></select></label>
+   <label id="fsl" hidden>เลือกความถี่ <select id="fsel"></select></label>
   </fieldset>
   <div class="verdict" id="vd"></div>
   <div class="read" id="r3"></div>
   <div class="row"><button class="btn pri" id="conj">ใช้การแมตช์คอนจูเกต · Conjugate match</button><button class="btn" id="zero">Γ<sub>S</sub> = Γ<sub>L</sub> = 0</button></div>
   <div class="read" id="r4"></div>
   <div class="concept">
-   <h3>แนวคิด <small>Concept</small></h3>
+   <h3>แนวคิด </h3>
    <p class="f">Δ = S<sub>11</sub>S<sub>22</sub> − S<sub>12</sub>S<sub>21</sub> &nbsp;·&nbsp; K = (1 − |S<sub>11</sub>|² − |S<sub>22</sub>|² + |Δ|²) / (2|S<sub>12</sub>S<sub>21</sub>|)</p>
    <p class="f">G<sub>T</sub> = G<sub>S</sub> · G<sub>0</sub> · G<sub>L</sub>, &nbsp;G<sub>0</sub> = |S<sub>21</sub>|²</p>
    <p>ถ้า K &gt; 1 และ |Δ| &lt; 1 (หรือ μ &gt; 1) ทรานซิสเตอร์เสถียรโดยไม่มีเงื่อนไข จึงแมตช์คอนจูเกตได้เพื่อให้ได้ G<sub>T,max</sub> ถ้าไม่ใช่ ต้องเลือก Γ<sub>S</sub>, Γ<sub>L</sub> นอกพื้นที่ลายแดง <span class="en">Matching networks: the 50 Ω side is on the left, the transistor side on the right.</span></p>
@@ -260,13 +260,13 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
    <div><h3>ระนาบโหลด Γ<sub>L</sub> <small>Load plane</small></h3><svg class="chart" id="kL" role="img" aria-label="Load plane with constant gain circles"></svg></div>
   </div>
   <p class="hint" id="khint"></p>
-  <h3 style="font-size:19px;margin:22px 0 10px">อัตราขยายที่ได้ <small>Resulting gain (dB)</small></h3>
+  <h3 style="font-size:19px;margin:22px 0 10px">อัตราขยายที่ได้ </h3>
   <div class="bars" id="kbars"></div>
-  <h3 style="font-size:19px;margin:0 0 10px">วงจรแมตช์ L <small>L-section matching networks</small></h3>
+  <h3 style="font-size:19px;margin:0 0 10px">วงจรแมตช์แบบ L </h3>
   <div class="mn" id="kmn"></div>
  </div>
  <div>
-  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">วงกลมอัตราขยายคงที่ <small>Constant gain circles</small></h2>
+  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">วงกลมอัตราขยายคงที่ </h2>
   <div class="row seg" id="kmode">
    <button class="btn" data-m="uni">แบบทางเดียว<span>Unilateral G<sub>S</sub>, G<sub>L</sub></span></button>
    <button class="btn" data-m="gp">อัตราขยายกำลังใช้งาน<span>Operating gain G<sub>P</sub></span></button>
@@ -276,7 +276,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
   <fieldset>
    <label>ความถี่ f (GHz)<input id="kf" type="number" step="any" min="0.001" inputmode="decimal"></label>
    <label>Z<sub>0</sub> (Ω)<input id="kz0" type="number" step="any" min="1" inputmode="decimal"></label>
-   <label>ชุดตัวอย่าง <small>Example set</small><select id="kpre"><option value="">—</option><option value="c">C: FET 4 GHz, S12 = 0 (unilateral)</option><option value="a">A: FET 4 GHz</option><option value="b">B: GaAs FET 1.9 GHz</option></select></label>
+   <label>ชุดตัวอย่าง <select id="kpre"><option value="">—</option><option value="c">C: FET 4 GHz, S12 = 0 (unilateral)</option><option value="a">A: FET 4 GHz</option><option value="b">B: GaAs FET 1.9 GHz</option></select></label>
   </fieldset>
   <p class="note">ค่า S เริ่มต้นเป็นค่าตัวอย่าง · sample S-parameters</p>
   <div class="verdict" id="kvd"></div>
@@ -289,7 +289,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
   <div class="read" id="r10"></div>
   <div class="read" id="r11"></div>
   <div class="concept" data-c="uni">
-   <h3>แนวคิด <small>Concept</small></h3>
+   <h3>แนวคิด </h3>
    <p class="f">G<sub>TU</sub> = G<sub>S</sub> · G<sub>0</sub> · G<sub>L</sub>, &nbsp;G<sub>S,max</sub> = 1/(1 − |S<sub>11</sub>|²), &nbsp;G<sub>L,max</sub> = 1/(1 − |S<sub>22</sub>|²)</p>
    <p class="f">g<sub>s</sub> = G<sub>S</sub>/G<sub>S,max</sub> &nbsp;·&nbsp; C<sub>S</sub> = g<sub>s</sub>S<sub>11</sub>* / (1 − (1 − g<sub>s</sub>)|S<sub>11</sub>|²) &nbsp;·&nbsp; R<sub>S</sub> = √(1 − g<sub>s</sub>)(1 − |S<sub>11</sub>|²) / (1 − (1 − g<sub>s</sub>)|S<sub>11</sub>|²)</p>
    <p class="f">1/(1 + U)² &lt; G<sub>T</sub>/G<sub>TU</sub> &lt; 1/(1 − U)²</p>

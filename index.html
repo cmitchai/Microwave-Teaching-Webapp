@@ -218,7 +218,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
   <div class="mn" id="mn"></div>
  </div>
  <div>
-  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">พารามิเตอร์ S ของทรานซิสเตอร์ <small>Transistor S-parameters</small></h2>
+  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">พารามิเตอร์ S ของทรานซิสเตอร์ </h2>
   <div class="sp" id="sp"><span></span><small>ขนาด |S|</small><small>มุม (°)</small></div>
   <fieldset>
    <label>ความถี่ f (GHz)<input id="af" type="number" step="any" min="0.001"></label>
@@ -256,8 +256,8 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
 <section id="gain" class="band" hidden><div class="wrap tool">
  <div>
   <div class="charts2">
-   <div><h3>ระนาบแหล่งจ่าย Γ<sub>S</sub> <small>Source plane</small></h3><svg class="chart" id="kS" role="img" aria-label="Source plane with constant gain circles"></svg></div>
-   <div><h3>ระนาบโหลด Γ<sub>L</sub> <small>Load plane</small></h3><svg class="chart" id="kL" role="img" aria-label="Load plane with constant gain circles"></svg></div>
+   <div><h3>ระนาบแหล่งจ่าย Γ<sub>S</sub> </h3><svg class="chart" id="kS" role="img" aria-label="Source plane with constant gain circles"></svg></div>
+   <div><h3>ระนาบโหลด Γ<sub>L</sub> </h3><svg class="chart" id="kL" role="img" aria-label="Load plane with constant gain circles"></svg></div>
   </div>
   <p class="hint" id="khint"></p>
   <h3 style="font-size:19px;margin:22px 0 10px">อัตราขยายที่ได้ </h3>
@@ -278,7 +278,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
    <label>Z<sub>0</sub> (Ω)<input id="kz0" type="number" step="any" min="1" inputmode="decimal"></label>
    <label>ชุดตัวอย่าง <select id="kpre"><option value="">—</option><option value="c">C: FET 4 GHz, S12 = 0 (unilateral)</option><option value="a">A: FET 4 GHz</option><option value="b">B: GaAs FET 1.9 GHz</option></select></label>
   </fieldset>
-  <p class="note">ค่า S เริ่มต้นเป็นค่าตัวอย่าง · sample S-parameters</p>
+  <p class="note">ค่า S เริ่มต้นเป็นค่าตัวอย่าง </p>
   <div class="verdict" id="kvd"></div>
   <div id="kslS"><label for="kgs">เป้าหมาย G<sub>S</sub> <small>Source gain target (dB)</small></label><div class="sl"><input id="kgs" type="range" step="0.05"><output id="ogs"></output></div></div>
   <div id="kslL"><label for="kgl">เป้าหมาย G<sub>L</sub> <small>Load gain target (dB)</small></label><div class="sl"><input id="kgl" type="range" step="0.05"><output id="ogl"></output></div></div>
@@ -300,14 +300,14 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
    <p class="f">G<sub>P</sub> = |S<sub>21</sub>|²(1 − |Γ<sub>L</sub>|²) / ((1 − |Γ<sub>in</sub>|²)|1 − S<sub>22</sub>Γ<sub>L</sub>|²), &nbsp;g<sub>p</sub> = G<sub>P</sub>/|S<sub>21</sub>|²</p>
    <p class="f">C<sub>P</sub> = g<sub>p</sub>C<sub>2</sub>* / (1 + g<sub>p</sub>(|S<sub>22</sub>|² − |Δ|²)), &nbsp;C<sub>2</sub> = S<sub>22</sub> − ΔS<sub>11</sub>*</p>
    <p class="f">R<sub>P</sub> = √(1 − 2K|S<sub>12</sub>S<sub>21</sub>|g<sub>p</sub> + |S<sub>12</sub>S<sub>21</sub>|²g<sub>p</sub>²) / |1 + g<sub>p</sub>(|S<sub>22</sub>|² − |Δ|²)|</p>
-   <p>วิธีแบบสองทาง (bilateral) ไม่ต้องประมาณ S<sub>12</sub> = 0 เลือก Γ<sub>L</sub> บนวงกลม G<sub>P</sub> นอกพื้นที่ไม่เสถียร แล้วแมตช์อินพุตแบบคอนจูเกต Γ<sub>S</sub> = Γ<sub>in</sub>* จะได้ G<sub>T</sub> = G<sub>P</sub> พอดี <span class="en">Best for power amplifiers and potentially unstable transistors, where the load is chosen first.</span></p>
+   <p>วิธีแบบ bilateral ไม่ต้องประมาณ S<sub>12</sub> = 0 เลือก Γ<sub>L</sub> บนวงกลม G<sub>P</sub> นอกพื้นที่ไม่เสถียร แล้วแมตช์อินพุตแบบคอนจูเกต Γ<sub>S</sub> = Γ<sub>in</sub>* จะได้ G<sub>T</sub> = G<sub>P</sub> พอดี <span class="en">Best for power amplifiers and potentially unstable transistors, where the load is chosen first.</span></p>
   </div>
   <div class="concept" data-c="ga">
-   <h3>แนวคิด <small>Concept</small></h3>
+   <h3>แนวคิด </h3>
    <p class="f">G<sub>A</sub> = |S<sub>21</sub>|²(1 − |Γ<sub>S</sub>|²) / (|1 − S<sub>11</sub>Γ<sub>S</sub>|²(1 − |Γ<sub>out</sub>|²)), &nbsp;g<sub>a</sub> = G<sub>A</sub>/|S<sub>21</sub>|²</p>
    <p class="f">C<sub>A</sub> = g<sub>a</sub>C<sub>1</sub>* / (1 + g<sub>a</sub>(|S<sub>11</sub>|² − |Δ|²)), &nbsp;C<sub>1</sub> = S<sub>11</sub> − ΔS<sub>22</sub>*</p>
    <p class="f">R<sub>A</sub> = √(1 − 2K|S<sub>12</sub>S<sub>21</sub>|g<sub>a</sub> + |S<sub>12</sub>S<sub>21</sub>|²g<sub>a</sub>²) / |1 + g<sub>a</sub>(|S<sub>11</sub>|² − |Δ|²)|</p>
-   <p>เลือก Γ<sub>S</sub> บนวงกลม G<sub>A</sub> แล้วแมตช์เอาต์พุตแบบคอนจูเกต Γ<sub>L</sub> = Γ<sub>out</sub>* จะได้ G<sub>T</sub> = G<sub>A</sub> วิธีนี้ใช้คู่กับวงกลมสัญญาณรบกวนในการออกแบบ LNA เพราะสัญญาณรบกวนขึ้นกับ Γ<sub>S</sub> <span class="en">Best for low-noise amplifiers, where the source is chosen first.</span></p>
+   <p>เลือก Γ<sub>S</sub> บนวงกลม G<sub>A</sub> แล้วแมตช์เอาต์พุตแบบคอนจูเกต Γ<sub>L</sub> = Γ<sub>out</sub>* จะได้ G<sub>T</sub> = G<sub>A</sub> วิธีนี้ใช้คู่กับวงกลมสัญญาณรบกวนในการออกแบบวงจรขยายแบบสัญญาณรบกวนต่ำเพราะสัญญาณรบกวนขึ้นกับ Γ<sub>S</sub> <span class="en">Best for low-noise amplifiers, where the source is chosen first.</span></p>
   </div>
  </div>
 </div></section>
@@ -332,17 +332,17 @@ input[type=range]{padding:0;border:0;accent-color:var(--cob)}
    <div><h3>ระนาบโหลด Γ<sub>L</sub> <small>Load plane</small></h3><svg class="chart" id="tL" role="img" aria-label="Load plane stability circle and output resistor circle"></svg></div>
   </div>
   <p class="hint">ลายแดง = บริเวณไม่เสถียรของทรานซิสเตอร์เดิม · วงสีน้ำเงิน = อิมพีแดนซ์ที่ทรานซิสเตอร์มองเห็นได้หลังใส่ตัวต้านทาน ต้องไม่ทับลายแดง <span class="en">Hatched red = unstable region of the bare transistor. Blue = every impedance the transistor can see once the resistor is added; it must stay clear of the red. Dotted green = stability circle after stabilizing.</span></p>
-  <h3 style="font-size:19px;margin:22px 0 4px">วงจร <small>Circuit</small></h3>
+  <h3 style="font-size:19px;margin:22px 0 4px">วงจร (Circuit)</h3>
   <svg class="sch" id="tsch" viewBox="0 0 520 160" role="img" aria-label="Circuit showing the stabilizing resistors around the transistor" style="max-width:560px"></svg>
-  <h3 style="font-size:19px;margin:22px 0 8px">ก่อนและหลังทำให้เสถียร <small>Before and after</small></h3>
+  <h3 style="font-size:19px;margin:22px 0 8px">ก่อนและหลังทำให้เสถียร </h3>
   <div class="cmp" id="tcmp"></div>
   <div id="tfw" hidden>
-   <h3 style="font-size:19px;margin:6px 0 4px">μ ตลอดย่านความถี่ <small>Stability factor μ across the Touchstone file</small></h3>
+   <h3 style="font-size:19px;margin:6px 0 4px">ค่า μ ตลอดย่านความถี่ </h3>
    <svg class="plt2" id="tF" role="img" aria-label="Stability factor mu versus frequency before and after stabilizing"></svg>
   </div>
  </div>
  <div>
-  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">Transistor Stabilising <small>With resistive loading</small></h2>
+  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px"> การสร้างเสถียรภาพด้วยการต่อตัวต้านทาน</h2>
   <div class="sp" id="tsp"><span></span><small>ขนาด |S|</small><small>มุม (°)</small></div>
   <fieldset>
    <label>ความถี่ f (GHz)<input id="tf" type="number" step="any" min="0.001" inputmode="decimal"></label>
